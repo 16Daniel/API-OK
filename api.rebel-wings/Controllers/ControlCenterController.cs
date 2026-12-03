@@ -326,11 +326,10 @@ namespace api.rebel_wings.Controllers
                     {
                         Name = "Validación de asistencias",
                         Description = "",
-                        IsPercentageOrComplete = false,
-                        IsComplete = _validateAttendanceRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= startDay && e.CreatedDate <= middleDay && e.CreatedBy == idUser),
-                        Percentage = 0,
-                        Color = _validateAttendanceRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= startDay && e.CreatedDate <= middleDay && e.CreatedBy == idUser)
-                    ? "success" : "warning" //"warning"
+                        IsPercentageOrComplete = true,
+                        IsComplete = true,
+                        Percentage = 100,
+                        Color =  "success"
                     });
                     data1.ControlCenters.Add(new ControlCenter()
                     {
@@ -442,13 +441,11 @@ namespace api.rebel_wings.Controllers
 
                         Name = "Volado de efectivo",
                         Description = "",
-                        IsPercentageOrComplete = false,
-                        IsComplete = _cashRegisterShortageRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= startDay && e.CreatedDate <= endDay && e.CreatedBy == idUser),
-
-                        Percentage = 0,
-                        Color = _cashRegisterShortageRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= startDay && e.CreatedDate <= endDay && e.CreatedBy == idUser)
-                        ? "success" : "warning",
-                        Id = _cashRegisterShortageRepository.GetAll().FirstOrDefault(e => e.BranchId == branch && e.CreatedDate >= startDay && e.CreatedDate <= endDay && e.CreatedBy == idUser)?.Id
+                        IsPercentageOrComplete = true,
+                        IsComplete = true,
+                        Percentage = 100,
+                        Color = "success",
+                        Id = 1
                         
                     });
                     string coment = " ";
@@ -601,12 +598,11 @@ namespace api.rebel_wings.Controllers
                     {
                         Name = "Validación de asistencias",
                         Description = "",
-                        IsPercentageOrComplete = false,
-                        IsComplete = _validateAttendanceRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= middleDay && e.CreatedDate <= endDay && e.CreatedBy == idUser),
-                        Percentage = 0,
-                        Color = _validateAttendanceRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= middleDay && e.CreatedDate <= endDay && e.CreatedBy == idUser)
-                        ? "success" : "warning"
-                    });
+                        IsPercentageOrComplete = true,
+                        IsComplete = true,
+                        Percentage = 100,
+                        Color = "success"
+                            });
 
                     data1.ControlCenters.Add(new ControlCenter()
                     {
@@ -681,11 +677,10 @@ namespace api.rebel_wings.Controllers
                         Name = "Volado de efectivo",
                         Description = "",
                         IsPercentageOrComplete = false,
-                        IsComplete = _cashRegisterShortageRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= middleDay && e.CreatedDate <= endDay && e.CreatedBy == idUser),
-                        Percentage = 0,
-                        Color = _cashRegisterShortageRepository.GetAll().Any(e => e.BranchId == branch && e.CreatedDate >= middleDay && e.CreatedDate <= endDay && e.CreatedBy == idUser)
-                        ? "success" : "warning",
-                        Id = _cashRegisterShortageRepository.GetAll().FirstOrDefault(e => e.BranchId == branch && e.CreatedDate >= middleDay && e.CreatedDate <= endDay && e.CreatedBy == idUser)?.Id
+                        IsComplete = true,
+                        Percentage = 100,
+                        Color = "success",
+                        Id = 1
                     });
 
                     string coment = " ";
