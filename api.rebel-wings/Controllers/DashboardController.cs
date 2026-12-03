@@ -19,6 +19,8 @@ using api.rebel_wings.Jobs;
 using biz.bd1.Models;
 using System.IO.Pipes;
 using System.Linq;
+using System.Data;
+using Microsoft.Data.SqlClient;
 using biz.bd2.Models;
 using dal.rebel_wings.DBContext;
 using dal.bd2.DBContext;
@@ -1013,12 +1015,8 @@ public class DashboardController : ControllerBase
                 .AsNoTracking()
                 .FirstOrDefaultAsync();
 
-            // 2. Probar segunda base de datos
-            var data2 = await _bd2Context.Articuloscamposlibres
-                .AsNoTracking()
-                .FirstOrDefaultAsync();
             //return Ok("El servidor IIS responde correctamente");
-            return StatusCode(StatusCodes.Status200OK, new { data1 = data1, data2 = data2 });
+            return StatusCode(StatusCodes.Status200OK, new { data1 = data1, data2 = true });
         }
         catch (Exception ex)
         {
@@ -1031,12 +1029,34 @@ public class DashboardController : ControllerBase
         }
     }
 
-    [HttpGet("test-variable")]
-    public IActionResult TestVariable()
+    [HttpGet("getRegion/{branchId}")]
+    public IActionResult getRegion(int branchId)
     {
-        // Pon el nombre exacto de tu variable de entorno aquí
-        var valor = Environment.GetEnvironmentVariable("RebelWingsConnection");
-        return Ok(new { valor_recibido = valor ?? "LA VARIABLE ESTA NULA" });
+        try
+        {
+            string serie = branchId >= 10 ? branchId.ToString() : "0" + branchId.ToString();
+            string region;
+
+            SqlConnection connection = (SqlConnection)_dbContext.Database.GetDbConnection();
+            if (connection.State != ConnectionState.Open)
+                connection.Open();
+
+            using (SqlCommand command = connection.CreateCommand())
+            {
+                command.CommandText = "GET_REGION_SUC";
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@SERIE", SqlDbType.NVarChar, 10).Value = serie;
+
+                region = command.ExecuteScalar()?.ToString();
+            }
+            if(serie == "02") { region = "DF"; }
+            return Ok(new { Success = true, Message = "Operation was success", region = region });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex.Message);
+            return StatusCode(500, new { Success = false, Message = ex.ToString() });
+        }
     }
 
 }
